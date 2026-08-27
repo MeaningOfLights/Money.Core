@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/Money.Core/Money.Core.csproj" />
+  <Project Path="samples/Money.Core.Demo/Money.Core.Demo.csproj" />
+  <Project Path="benchmarks/Money.Core.Benchmarks/Money.Core.Benchmarks.csproj" />
+  <Project Path="tests/Money.Core.Tests/Money.Core.Tests.csproj" />
+</Solution>

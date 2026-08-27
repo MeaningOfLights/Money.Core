@@ -1,0 +1,16 @@
+**/bin/
+**/obj/
+.vs/
+.agents/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+artifacts/
+TestResults/
+CoverageResults/
+CoverageFinal*/
+*.coverage
+*.trx
+BenchmarkDotNet.Artifacts/

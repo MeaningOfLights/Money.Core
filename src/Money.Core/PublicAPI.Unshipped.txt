@@ -1,0 +1,82 @@
+#nullable enable
+MoneyCore.Currency
+MoneyCore.Currency.Code.get -> string!
+MoneyCore.Currency.Currency() -> void
+MoneyCore.Currency.Currency(string! code) -> void
+MoneyCore.Currency.Equals(MoneyCore.Currency other) -> bool
+MoneyCore.Currency.IsInitialized.get -> bool
+MoneyCore.Currency.ToString(string? format, System.IFormatProvider? formatProvider) -> string!
+MoneyCore.Currency.TryFormat(System.Span<char> destination, out int charsWritten, System.ReadOnlySpan<char> format, System.IFormatProvider? provider) -> bool
+MoneyCore.CurrencyMismatchException
+MoneyCore.CurrencyMismatchException.Actual.get -> MoneyCore.Currency
+MoneyCore.CurrencyMismatchException.CurrencyMismatchException() -> void
+MoneyCore.CurrencyMismatchException.CurrencyMismatchException(MoneyCore.Currency expected, MoneyCore.Currency actual) -> void
+MoneyCore.CurrencyMismatchException.CurrencyMismatchException(string? message) -> void
+MoneyCore.CurrencyMismatchException.CurrencyMismatchException(string? message, System.Exception? innerException) -> void
+MoneyCore.CurrencyMismatchException.Expected.get -> MoneyCore.Currency
+MoneyCore.IMoneyConversionProvider
+MoneyCore.IMoneyConversionProvider.Convert(MoneyCore.Money money, MoneyCore.Currency targetCurrency) -> MoneyCore.Money
+MoneyCore.Money
+MoneyCore.Money.Add(MoneyCore.Money other) -> MoneyCore.Money
+MoneyCore.Money.Amount.get -> decimal
+MoneyCore.Money.CompareTo(MoneyCore.Money other) -> int
+MoneyCore.Money.ConvertTo(MoneyCore.Currency targetCurrency, MoneyCore.IMoneyConversionProvider! conversionProvider) -> MoneyCore.Money
+MoneyCore.Money.Currency.get -> MoneyCore.Currency
+MoneyCore.Money.Divide(decimal divisor) -> MoneyCore.Money
+MoneyCore.Money.Divide(MoneyCore.Money divisor) -> decimal
+MoneyCore.Money.Equals(MoneyCore.Money other) -> bool
+MoneyCore.Money.Money() -> void
+MoneyCore.Money.Money(decimal amount, MoneyCore.Currency currency) -> void
+MoneyCore.Money.Multiply(decimal multiplier) -> MoneyCore.Money
+MoneyCore.Money.Negate() -> MoneyCore.Money
+MoneyCore.Money.Subtract(MoneyCore.Money other) -> MoneyCore.Money
+MoneyCore.Money.ToCurrencyString(string! cultureName) -> string!
+MoneyCore.Money.ToCurrencyString(System.Globalization.CultureInfo! culture) -> string!
+MoneyCore.Money.ToString(string? format, System.IFormatProvider? formatProvider) -> string!
+MoneyCore.Money.TryFormat(System.Span<char> destination, out int charsWritten, System.ReadOnlySpan<char> format, System.IFormatProvider? provider) -> bool
+MoneyCore.MoneyWordFormatter
+MoneyCore.MoneyWordFormatter.Currency.get -> MoneyCore.Currency
+MoneyCore.MoneyWordFormatter.Format(MoneyCore.Money money) -> string!
+MoneyCore.MoneyWordFormatter.Format(string? format, object? arg, System.IFormatProvider? formatProvider) -> string!
+MoneyCore.MoneyWordFormatter.GetFormat(System.Type? formatType) -> object?
+MoneyCore.MoneyWordFormatter.MajorPlural.get -> string!
+MoneyCore.MoneyWordFormatter.MajorSingular.get -> string!
+MoneyCore.MoneyWordFormatter.MinorDecimalDigits.get -> int
+MoneyCore.MoneyWordFormatter.MinorPlural.get -> string!
+MoneyCore.MoneyWordFormatter.MinorSingular.get -> string!
+MoneyCore.MoneyWordFormatter.MoneyWordFormatter(MoneyCore.Currency currency, string! majorSingular = "Dollar", string! majorPlural = "Dollars", string! minorSingular = "Cent", string! minorPlural = "Cents", int minorDecimalDigits = 2) -> void
+override MoneyCore.Currency.Equals(object? obj) -> bool
+override MoneyCore.Currency.GetHashCode() -> int
+override MoneyCore.Currency.ToString() -> string!
+override MoneyCore.Money.Equals(object? obj) -> bool
+override MoneyCore.Money.GetHashCode() -> int
+override MoneyCore.Money.ToString() -> string!
+static MoneyCore.Currency.FromCulture(System.Globalization.CultureInfo! culture) -> MoneyCore.Currency
+static MoneyCore.Currency.FromRegion(System.Globalization.RegionInfo! region) -> MoneyCore.Currency
+static MoneyCore.Currency.operator !=(MoneyCore.Currency left, MoneyCore.Currency right) -> bool
+static MoneyCore.Currency.operator ==(MoneyCore.Currency left, MoneyCore.Currency right) -> bool
+static MoneyCore.Currency.Parse(string! text, System.IFormatProvider? provider) -> MoneyCore.Currency
+static MoneyCore.Currency.Parse(System.ReadOnlySpan<char> text, System.IFormatProvider? provider) -> MoneyCore.Currency
+static MoneyCore.Currency.TryParse(string? text, System.IFormatProvider? provider, out MoneyCore.Currency result) -> bool
+static MoneyCore.Currency.TryParse(System.ReadOnlySpan<char> text, System.IFormatProvider? provider, out MoneyCore.Currency result) -> bool
+static MoneyCore.Money.operator !=(MoneyCore.Money left, MoneyCore.Money right) -> bool
+static MoneyCore.Money.operator -(MoneyCore.Money left, MoneyCore.Money right) -> MoneyCore.Money
+static MoneyCore.Money.operator -(MoneyCore.Money value) -> MoneyCore.Money
+static MoneyCore.Money.operator *(decimal multiplier, MoneyCore.Money money) -> MoneyCore.Money
+static MoneyCore.Money.operator *(MoneyCore.Money money, decimal multiplier) -> MoneyCore.Money
+static MoneyCore.Money.operator /(MoneyCore.Money dividend, MoneyCore.Money divisor) -> decimal
+static MoneyCore.Money.operator /(MoneyCore.Money money, decimal divisor) -> MoneyCore.Money
+static MoneyCore.Money.operator +(MoneyCore.Money left, MoneyCore.Money right) -> MoneyCore.Money
+static MoneyCore.Money.operator <(MoneyCore.Money left, MoneyCore.Money right) -> bool
+static MoneyCore.Money.operator <=(MoneyCore.Money left, MoneyCore.Money right) -> bool
+static MoneyCore.Money.operator ==(MoneyCore.Money left, MoneyCore.Money right) -> bool
+static MoneyCore.Money.operator >(MoneyCore.Money left, MoneyCore.Money right) -> bool
+static MoneyCore.Money.operator >=(MoneyCore.Money left, MoneyCore.Money right) -> bool
+static MoneyCore.Money.Parse(string! text, MoneyCore.Currency currency, System.IFormatProvider! provider) -> MoneyCore.Money
+static MoneyCore.Money.Parse(string! text, System.IFormatProvider? provider) -> MoneyCore.Money
+static MoneyCore.Money.Parse(System.ReadOnlySpan<char> text, System.IFormatProvider? provider) -> MoneyCore.Money
+static MoneyCore.Money.Sum(params System.ReadOnlySpan<MoneyCore.Money> values) -> MoneyCore.Money
+static MoneyCore.Money.TryParse(string? text, MoneyCore.Currency currency, System.IFormatProvider! provider, out MoneyCore.Money result) -> bool
+static MoneyCore.Money.TryParse(string? text, System.IFormatProvider? provider, out MoneyCore.Money result) -> bool
+static MoneyCore.Money.TryParse(System.ReadOnlySpan<char> text, System.IFormatProvider? provider, out MoneyCore.Money result) -> bool
+static MoneyCore.Money.Zero(MoneyCore.Currency currency) -> MoneyCore.Money

@@ -1,0 +1,19 @@
+root = true
+
+[*.cs]
+charset = utf-8
+end_of_line = crlf
+insert_final_newline = true
+indent_style = space
+indent_size = 4
+
+[tests/**/*.cs]
+# Descriptive test names intentionally use Given_When_Then-style separators.
+dotnet_diagnostic.CA1707.severity = none
+# MSTest discovers public test classes; they are not application API.
+dotnet_diagnostic.CA1515.severity = none
+
+[benchmarks/**/*.cs]
+# BenchmarkDotNet requires discoverable instance benchmark types and methods.
+dotnet_diagnostic.CA1515.severity = none
+dotnet_diagnostic.CA1822.severity = none

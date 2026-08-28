@@ -20,7 +20,7 @@ public class MoneyBenchmarks
 
     /// <summary>Measures deterministic invariant formatting.</summary>
     [Benchmark]
-    public string FormatInvariant() => _left.ToString();
+    public string FormatInvariant() => _left.ToString(null, CultureInfo.InvariantCulture);
 
     /// <summary>Measures validated localized currency formatting.</summary>
     [Benchmark]

@@ -9,7 +9,7 @@
 An immutable, currency-safe, human-friendly money value for .NET 10.
 
 `MoneyCore.Money` keeps a `decimal` amount and a normalized three-letter currency code together. It
-rejects mixed-currency arithmetic, provides deterministic round-trip text, validates localized
+rejects mixed-currency arithmetic, provides explicit deterministic round-trip text, validates localized
 currency formatting, and delegates exchange-rate policy to the application.
 
 ```csharp
@@ -19,7 +19,7 @@ var aud = new Currency("AUD");
 var subtotal = new Money(19.95m, aud) * 3;
 var total = subtotal + new Money(7.50m, aud);
 
-Console.WriteLine(total);                            // 67.35 AUD
+Console.WriteLine(total);                            // $67.35 under en-AU
 Console.WriteLine(total.ToCurrencyString("en-AU")); // $67.35
 ```
 
@@ -42,7 +42,7 @@ Console.WriteLine(total.ToCurrencyString(australianCulture));
 | Immutable values | `Money` and `Currency` are readonly value types. |
 | Humanized API | Arithmetic, `ConvertTo`, `ToCurrencyString`, and `Money.Zero` express intent directly. |
 | Exact base-10 arithmetic | Amounts use `decimal`; no binary floating-point surprises. |
-| Deterministic text | Default parsing and formatting round-trip as `67.35 AUD`. |
+| Deterministic text | Explicit invariant formatting and parsing round-trip as `67.35 AUD`. |
 | Safe localization | Currency formatting verifies that the culture uses the stored currency. |
 | Explicit conversion policy | Rates and rounding remain behind `IMoneyConversionProvider`. |
 | Honest currency codes | Codes follow the ISO 4217 shape; syntactic validation also permits new and private codes. |
@@ -79,8 +79,9 @@ var aud = new Currency("AUD");
 var value = new Money(1234.56m, aud);
 var australianCulture = CultureInfo.GetCultureInfo("en-AU");
 
-value.ToString();                                          // 1234.56 AUD
+value.ToString();                                          // $1,234.56 under en-AU
 value.ToCurrencyString(australianCulture);                 // $1,234.56
+value.ToString(null, CultureInfo.InvariantCulture);        // 1234.56 AUD
 Money.Parse("1234.56 AUD", null);                         // deterministic representation
 Money.Parse("$1,234.56", aud, australianCulture);         // localized input, explicit currency
 ```

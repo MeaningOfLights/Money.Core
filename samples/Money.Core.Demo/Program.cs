@@ -6,6 +6,7 @@ var usd = new Currency("USD");
 var australianCulture = CultureInfo.GetCultureInfo("en-AU");
 var americanCulture = CultureInfo.GetCultureInfo("en-US");
 var frenchCulture = CultureInfo.GetCultureInfo("fr-FR");
+CultureInfo.CurrentCulture = australianCulture;
 
 // A decimal is only a number. Culture supplies presentation, not currency identity.
 const decimal decimalValue = 1234.56m;
@@ -16,7 +17,8 @@ Console.WriteLine("Decimal formatted for France: " + decimalValue.ToString("C", 
 // Money reads as a domain value: an amount together with its currency.
 var australianMoney = new Money(decimalValue, aud);
 Console.WriteLine("AUD with Australian locale: " + australianMoney.ToCurrencyString(australianCulture));
-Console.WriteLine("Round-trippable Money.ToString(): " + australianMoney.ToString());
+Console.WriteLine("AUD with the current locale: " + australianMoney.ToString());
+Console.WriteLine("Round-trippable Money format: " + australianMoney.ToString(null, CultureInfo.InvariantCulture));
 
 // Arithmetic reads like the calculation while remaining currency-safe.
 var unitPrice = new Money(19.95m, aud);

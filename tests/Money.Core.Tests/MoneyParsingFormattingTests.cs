@@ -29,18 +29,27 @@ public sealed class MoneyParsingFormattingTests
     }
 
     [TestMethod]
-    public void DefaultFormat_IsDeterministicAndNumericFormatsRemainAvailable()
+    public void DefaultFormat_IsLocalizedAndNumericFormatsRemainAvailable()
     {
         var value = new Money(1234.5m, Aud);
+        var previousCulture = CultureInfo.CurrentCulture;
 
-        Assert.AreEqual("1234.5 AUD", value.ToString());
-        Assert.AreEqual("1234.50 AUD", value.ToString("F2", CultureInfo.InvariantCulture));
-        Assert.AreEqual("1234.5 AUD", value.ToString(null, null));
-        Assert.AreEqual("$1,234.50", value.ToCurrencyString(CultureInfo.GetCultureInfo("en-AU")));
-        Assert.AreEqual("$1,234.50", value.ToCurrencyString("en-AU"));
-        Assert.AreEqual("$1,234.50", value.ToString("C", CultureInfo.GetCultureInfo("en-AU")));
-        Assert.AreEqual("$1,234.50", value.ToString("c2", CultureInfo.GetCultureInfo("en-AU")));
-        StringAssert.EndsWith(value.ToString("Custom", CultureInfo.InvariantCulture), " AUD", StringComparison.Ordinal);
+        try
+        {
+            CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("en-AU");
+            Assert.AreEqual("$1,234.50", value.ToString());
+            Assert.AreEqual("1234.50 AUD", value.ToString("F2", CultureInfo.InvariantCulture));
+            Assert.AreEqual("1234.5 AUD", value.ToString(null, null));
+            Assert.AreEqual("$1,234.50", value.ToCurrencyString(CultureInfo.GetCultureInfo("en-AU")));
+            Assert.AreEqual("$1,234.50", value.ToCurrencyString("en-AU"));
+            Assert.AreEqual("$1,234.50", value.ToString("C", CultureInfo.GetCultureInfo("en-AU")));
+            Assert.AreEqual("$1,234.50", value.ToString("c2", CultureInfo.GetCultureInfo("en-AU")));
+            StringAssert.EndsWith(value.ToString("Custom", CultureInfo.InvariantCulture), " AUD", StringComparison.Ordinal);
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = previousCulture;
+        }
     }
 
     [TestMethod]
@@ -55,7 +64,8 @@ public sealed class MoneyParsingFormattingTests
         foreach (var amount in amounts)
         {
             var original = new Money(amount, Aud);
-            Assert.AreEqual(original, Money.Parse(original.ToString(), CultureInfo.InvariantCulture));
+            var invariantText = original.ToString(null, CultureInfo.InvariantCulture);
+            Assert.AreEqual(original, Money.Parse(invariantText, CultureInfo.InvariantCulture));
         }
     }
 

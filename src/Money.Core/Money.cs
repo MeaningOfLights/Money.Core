@@ -113,11 +113,15 @@ public readonly struct Money :
     /// <returns>A hash code suitable for hash-based collections.</returns>
     public override int GetHashCode() => HashCode.Combine(Amount, Currency);
 
-    /// <summary>Formats the value as an invariant, round-trippable amount followed by its currency code.</summary>
-    /// <returns>The invariant representation, such as <c>67.35 AUD</c>.</returns>
-    public override string ToString() => string.Create(
-        CultureInfo.InvariantCulture,
-        $"{Amount} {Currency.Code}");
+    /// <summary>Formats the value as currency using the current culture.</summary>
+    /// <returns>The localized currency representation, such as <c>$67.35</c> under <c>en-AU</c>.</returns>
+    /// <exception cref="ArgumentException">The current culture is neutral or invariant.</exception>
+    /// <exception cref="CurrencyMismatchException">The current culture uses a different currency.</exception>
+    public override string ToString()
+    {
+        _ = Currency.Code;
+        return ToCurrencyString(CultureInfo.CurrentCulture);
+    }
 
     /// <summary>Formats the amount and currency using the supplied numeric format.</summary>
     /// <param name="format">A standard or custom decimal format. Currency formats require a matching specific culture.</param>
